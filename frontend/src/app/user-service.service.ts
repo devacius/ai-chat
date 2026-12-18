@@ -2,6 +2,12 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../environments/environment';
+export interface DocumentAnswer {
+  response: string;
+  citations: {page: number; chunk_id: number; quote: string}[];
+  insufficient_evidence: boolean;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -16,16 +22,16 @@ export class UserService {
 
   /**
    * Call /chat endpoint to get response from PDF-based chatbot
-   * @param fileId - Filename uploaded in the backend (used as identifier)
+   * @param fileId - Opaque ID returned by the PDF upload
    * @param message - User's question
    */
-  chatWithPDF(fileId: string, message: string): Observable<{ response: string }> {
+  chatWithPDF(fileId: string, message: string): Observable<DocumentAnswer> {
     const body = {
       file_id: fileId,
       message: message
     };
 
-    return this.http.post<{ response: string }>(this.chatApiUrl, body);
+    return this.http.post<DocumentAnswer>(this.chatApiUrl, body);
   }
   // Method for making POST request with query parameters
   postWithQueryParams(queryParams: any, bodyData: any): Observable<any> {

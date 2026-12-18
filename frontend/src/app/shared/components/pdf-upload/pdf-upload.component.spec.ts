@@ -1,3 +1,4 @@
+import { provideHttpClient } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PdfUploadComponent } from './pdf-upload.component';
@@ -7,7 +8,7 @@ describe('PdfUploadComponent', () => {
   let fixture: ComponentFixture<PdfUploadComponent>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({providers: [provideHttpClient()],
       imports: [PdfUploadComponent]
     })
     .compileComponents();

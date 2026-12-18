@@ -1,0 +1,5 @@
+:host { display: flex; gap: 16px; align-items: center; background: white; padding: 20px; border-radius: 14px; }
+label { position: relative; color: #06675f; font-weight: 600; white-space: nowrap; }
+label:focus-within { outline: 2px solid currentColor; outline-offset: 4px; }
+input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+span { min-width: 0; color: #496271; font-size: 14px; }
