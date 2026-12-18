@@ -1,0 +1,282 @@
+{
+  "pages": [
+    {
+      "page": 1,
+      "text": "NX-710: The East depot keeps undelivered parcels for six days."
+    },
+    {
+      "page": 2,
+      "text": "NX-701: The West depot keeps undelivered parcels for nine days."
+    },
+    {
+      "page": 3,
+      "text": "NX-170: A missing manifest requires a signed statement from the driver."
+    },
+    {
+      "page": 4,
+      "text": "NX-107: A damaged seal requires two photographs before unloading."
+    },
+    {
+      "page": 5,
+      "text": "NX-017: Late refrigerated deliveries must be reported to Cold Desk."
+    },
+    {
+      "page": 6,
+      "text": "NX-071: Route changes after dispatch require approval from fleet control."
+    },
+    {
+      "page": 7,
+      "text": "NX-201: East depot visitors must show a passport."
+    },
+    {
+      "page": 8,
+      "text": "NX-210: West depot visitors must show a staff invitation."
+    },
+    {
+      "page": 9,
+      "text": "NX-102: The standard refund window is fourteen days after delivery."
+    },
+    {
+      "page": 10,
+      "text": "NX-120: Express refunds must be requested within three days of delivery."
+    },
+    {
+      "page": 11,
+      "text": "NX-012: A wet carton goes to inspection bay Delta."
+    },
+    {
+      "page": 12,
+      "text": "NX-021: A torn carton goes to inspection bay Lima."
+    },
+    {
+      "page": 13,
+      "text": "NX-310: Weekend pickups cost eight credits."
+    },
+    {
+      "page": 14,
+      "text": "NX-301: Holiday pickups cost eleven credits."
+    },
+    {
+      "page": 15,
+      "text": "NX-130: A lost access card must be reported to security within one hour."
+    },
+    {
+      "page": 16,
+      "text": "NX-103: Replacement access cards are issued by reception on Mondays."
+    },
+    {
+      "page": 17,
+      "text": "NX-013: The small locker has a weight limit of five kilograms."
+    },
+    {
+      "page": 18,
+      "text": "NX-031: The large locker has a weight limit of twenty kilograms."
+    },
+    {
+      "page": 19,
+      "text": "NX-401: Drivers collect fuel receipts in a green envelope."
+    },
+    {
+      "page": 20,
+      "text": "NX-410: Drivers collect toll receipts in a blue envelope."
+    },
+    {
+      "page": 21,
+      "text": "NX-104: A failed barcode scan triggers manual entry at station Echo."
+    },
+    {
+      "page": 22,
+      "text": "NX-140: A duplicated barcode triggers a hold at station Zulu."
+    },
+    {
+      "page": 23,
+      "text": "NX-014: Northbound trucks depart at 06:30."
+    },
+    {
+      "page": 24,
+      "text": "NX-041: Southbound trucks depart at 08:45."
+    }
+  ],
+  "questions": [
+    {
+      "kind": "identifier",
+      "question": "What does rule NX-710 specify?",
+      "page": 1,
+      "answer": "The East depot keeps undelivered parcels for six days."
+    },
+    {
+      "kind": "paraphrase",
+      "question": "When does storage expire at the western warehouse?",
+      "page": 2,
+      "answer": "nine days"
+    },
+    {
+      "kind": "identifier",
+      "question": "What does rule NX-170 specify?",
+      "page": 3,
+      "answer": "A missing manifest requires a signed statement from the driver."
+    },
+    {
+      "kind": "paraphrase",
+      "question": "How many pictures do I need if the seal breaks?",
+      "page": 4,
+      "answer": "two"
+    },
+    {
+      "kind": "identifier",
+      "question": "What does rule NX-017 specify?",
+      "page": 5,
+      "answer": "Late refrigerated deliveries must be reported to Cold Desk."
+    },
+    {
+      "kind": "paraphrase",
+      "question": "Who authorizes a detour once a truck leaves?",
+      "page": 6,
+      "answer": "fleet control"
+    },
+    {
+      "kind": "identifier",
+      "question": "What does rule NX-201 specify?",
+      "page": 7,
+      "answer": "East depot visitors must show a passport."
+    },
+    {
+      "kind": "paraphrase",
+      "question": "What does a visitor need for entry at West?",
+      "page": 8,
+      "answer": "staff invitation"
+    },
+    {
+      "kind": "identifier",
+      "question": "What does rule NX-102 specify?",
+      "page": 9,
+      "answer": "The standard refund window is fourteen days after delivery."
+    },
+    {
+      "kind": "paraphrase",
+      "question": "When is the deadline to reclaim an express fee?",
+      "page": 10,
+      "answer": "three days"
+    },
+    {
+      "kind": "identifier",
+      "question": "What does rule NX-012 specify?",
+      "page": 11,
+      "answer": "A wet carton goes to inspection bay Delta."
+    },
+    {
+      "kind": "paraphrase",
+      "question": "Where does ripped packaging get checked?",
+      "page": 12,
+      "answer": "Lima"
+    },
+    {
+      "kind": "identifier",
+      "question": "What does rule NX-310 specify?",
+      "page": 13,
+      "answer": "Weekend pickups cost eight credits."
+    },
+    {
+      "kind": "paraphrase",
+      "question": "How much is collection on a public holiday?",
+      "page": 14,
+      "answer": "eleven credits"
+    },
+    {
+      "kind": "identifier",
+      "question": "What does rule NX-130 specify?",
+      "page": 15,
+      "answer": "A lost access card must be reported to security within one hour."
+    },
+    {
+      "kind": "paraphrase",
+      "question": "Which day can I collect a new badge?",
+      "page": 16,
+      "answer": "Mondays"
+    },
+    {
+      "kind": "identifier",
+      "question": "What does rule NX-013 specify?",
+      "page": 17,
+      "answer": "The small locker has a weight limit of five kilograms."
+    },
+    {
+      "kind": "paraphrase",
+      "question": "What is the maximum load for a big locker?",
+      "page": 18,
+      "answer": "twenty kilograms"
+    },
+    {
+      "kind": "identifier",
+      "question": "What does rule NX-401 specify?",
+      "page": 19,
+      "answer": "Drivers collect fuel receipts in a green envelope."
+    },
+    {
+      "kind": "paraphrase",
+      "question": "Which color pouch holds road charge slips?",
+      "page": 20,
+      "answer": "blue"
+    },
+    {
+      "kind": "identifier",
+      "question": "What does rule NX-104 specify?",
+      "page": 21,
+      "answer": "A failed barcode scan triggers manual entry at station Echo."
+    },
+    {
+      "kind": "paraphrase",
+      "question": "Where do packages with repeated codes wait?",
+      "page": 22,
+      "answer": "Zulu"
+    },
+    {
+      "kind": "identifier",
+      "question": "What does rule NX-014 specify?",
+      "page": 23,
+      "answer": "Northbound trucks depart at 06:30."
+    },
+    {
+      "kind": "paraphrase",
+      "question": "When does the south run leave?",
+      "page": 24,
+      "answer": "08:45"
+    },
+    {
+      "kind": "ambiguous",
+      "question": "What is the locker weight limit?",
+      "page": null,
+      "answer": null
+    },
+    {
+      "kind": "ambiguous",
+      "question": "How long do I have for a refund?",
+      "page": null,
+      "answer": null
+    },
+    {
+      "kind": "ambiguous",
+      "question": "What must a visitor show?",
+      "page": null,
+      "answer": null
+    },
+    {
+      "kind": "absent",
+      "question": "Who is the depot director?",
+      "page": null,
+      "answer": null
+    },
+    {
+      "kind": "absent",
+      "question": "How much is overnight insurance?",
+      "page": null,
+      "answer": null
+    },
+    {
+      "kind": "absent",
+      "question": "What does NX-999 require?",
+      "page": null,
+      "answer": null
+    }
+  ]
+}
