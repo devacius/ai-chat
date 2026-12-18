@@ -1,59 +1,48 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { ToastComponent } from '../toast/toast.component';
+import { environment } from '../../../../environments/environment';
+
+export interface UploadedPdf {
+  file: File;
+  id: string;
+}
 
 @Component({
   selector: 'app-pdf-upload',
   standalone: true,
-  imports: [CommonModule, FormsModule,ToastComponent],
   templateUrl: './pdf-upload.component.html',
   styleUrls: ['./pdf-upload.component.css']
 })
 export class PdfUploadComponent {
-  selectedFile: File | null = null;
-  uploadStatus: string = '';
-  showToast = false;
-  toastMessage = '';
-  toastType: 'success' | 'error' = 'success';
+  @Output() changed = new EventEmitter<UploadedPdf | null>();
+  status = '';
+  uploading = false;
 
   constructor(private http: HttpClient) {}
 
-  onFileSelected(event: any) {
-    const file = event.target.files[0];
-    if (file && file.type === 'application/pdf') {
-      this.selectedFile = file;
-    } else {
-      this.uploadStatus = 'Please select a valid PDF file.';
-    }
-  }
-
-  onUpload() {
-    if (!this.selectedFile) {
-      this.uploadStatus = 'No file selected.';
+  upload(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    if (!file || this.uploading) return;
+    input.value = '';
+    this.changed.emit(null);
+    if (file.type !== 'application/pdf' || file.size > 10 * 1024 * 1024) {
+      this.status = 'Choose a PDF up to 10 MB.';
       return;
     }
-
-    const formData = new FormData();
-    formData.append('file', this.selectedFile);
-
-    this.http.post('http://localhost:8000/upload-pdf', formData).subscribe({
-      next: (res) => {
-        this.uploadStatus = 'Upload successful!';
-        this.toastMessage = `Upload successful! ${(res as any)?.file_id}`;
-        this.toastType = 'success';
-        this.showToast = true;
-        setTimeout(() => this.showToast = false, 3000); // Auto-hide after 3s
+    this.uploading = true;
+    this.status = 'Reading ' + file.name + '…';
+    const data = new FormData();
+    data.append('file', file);
+    this.http.post<{file_id: string}>(environment.apiBaseUrl + '/upload-pdf', data).subscribe({
+      next: result => {
+        this.uploading = false;
+        this.status = file.name;
+        this.changed.emit({file, id: result.file_id});
       },
-      error: (err) => {
-        this.uploadStatus = 'Upload failed.';
-        this.toastMessage = 'Upload file failed!';
-        this.toastType = 'error';
-        this.showToast = true;
-        setTimeout(() => this.showToast = false, 3000);
-        console.error(err);
-
+      error: err => {
+        this.uploading = false;
+        this.status = typeof err.error?.detail === 'string'
+          ? err.error.detail : 'Upload failed. Try again.';
       }
     });
   }

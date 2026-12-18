@@ -1,12 +1,5 @@
-<div class="pdf-upload">
-    <input type="file" (change)="onFileSelected($event)" accept="application/pdf" />
-    <button (click)="onUpload()">Upload PDF</button>
-    <p>{{ uploadStatus }}</p>
-  </div>
-
-  <app-toast
-  [message]="toastMessage"
-  [type]="toastType"
-  [show]="showToast">
-</app-toast>
-  
+<label>
+  Upload PDF
+  <input type="file" #picker (change)="upload(picker)" accept="application/pdf" [disabled]="uploading">
+</label>
+<span role="status">{{ status || 'Up to 10 MB · 300 pages' }}</span>

@@ -1,3 +1,22 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+:host {
+  display: block;
+  color: #18374a;
+  font: 16px/1.55 Inter, system-ui, sans-serif;
+  background: #f3f7f7;
+  min-height: 100vh;
+}
+main { max-width: 720px; margin: auto; padding: 8vh 20px; overflow-wrap: anywhere; }
+h1 { font-size: clamp(32px, 6vw, 48px); letter-spacing: -.045em; line-height: 1.15; margin: 0; }
+h2 { font-size: 21px; margin: 32px 0 12px; }
+p { color: #496271; margin: 8px 0 24px; }
+form { margin-top: 26px; }
+label, a { font-weight: 600; }
+.row { display: flex; gap: 10px; margin-top: 8px; }
+input, button, blockquote, aside { border-radius: 12px; padding: 14px 18px; font: inherit; }
+input { min-width: 0; flex: 1; border: 1px solid #aabdc3; }
+button { background: #06675f; border: none; color: white; font-weight: 600; cursor: pointer; }
+button:disabled { background: #60777d; cursor: default; }
+blockquote, aside { margin: 12px 0; background: white; border-left: 4px solid #098577; }
+aside { background: #fff7de; border-color: #bd8211; }
+aside p { margin-bottom: 0; }
+a { display: block; color: #06675f; width: fit-content; margin-top: 12px; }
