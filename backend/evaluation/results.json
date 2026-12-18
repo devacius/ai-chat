@@ -1,0 +1,744 @@
+{
+  "dense": {
+    "summary": {
+      "hits_at_5": 17,
+      "correct_top_page": 8,
+      "correct_abstentions": 0,
+      "false_abstentions": 0,
+      "p95_ms": 175.18
+    },
+    "rows": [
+      {
+        "question": "What does rule NX-710 specify?",
+        "gold": 1,
+        "retrieved": [
+          6,
+          21,
+          4,
+          22,
+          14
+        ],
+        "abstain": false
+      },
+      {
+        "question": "When does storage expire at the western warehouse?",
+        "gold": 2,
+        "retrieved": [
+          2,
+          1,
+          24,
+          14,
+          23
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-170 specify?",
+        "gold": 3,
+        "retrieved": [
+          6,
+          21,
+          4,
+          14,
+          11
+        ],
+        "abstain": false
+      },
+      {
+        "question": "How many pictures do I need if the seal breaks?",
+        "gold": 4,
+        "retrieved": [
+          4,
+          11,
+          12,
+          18,
+          13
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-017 specify?",
+        "gold": 5,
+        "retrieved": [
+          6,
+          21,
+          4,
+          11,
+          14
+        ],
+        "abstain": false
+      },
+      {
+        "question": "Who authorizes a detour once a truck leaves?",
+        "gold": 6,
+        "retrieved": [
+          19,
+          11,
+          20,
+          14,
+          12
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-201 specify?",
+        "gold": 7,
+        "retrieved": [
+          6,
+          21,
+          4,
+          14,
+          11
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does a visitor need for entry at West?",
+        "gold": 8,
+        "retrieved": [
+          8,
+          11,
+          7,
+          14,
+          23
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-102 specify?",
+        "gold": 9,
+        "retrieved": [
+          6,
+          21,
+          4,
+          22,
+          14
+        ],
+        "abstain": false
+      },
+      {
+        "question": "When is the deadline to reclaim an express fee?",
+        "gold": 10,
+        "retrieved": [
+          10,
+          14,
+          9,
+          13,
+          16
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-012 specify?",
+        "gold": 11,
+        "retrieved": [
+          6,
+          21,
+          4,
+          11,
+          24
+        ],
+        "abstain": false
+      },
+      {
+        "question": "Where does ripped packaging get checked?",
+        "gold": 12,
+        "retrieved": [
+          12,
+          11,
+          20,
+          2,
+          4
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-310 specify?",
+        "gold": 13,
+        "retrieved": [
+          6,
+          21,
+          4,
+          14,
+          13
+        ],
+        "abstain": false
+      },
+      {
+        "question": "How much is collection on a public holiday?",
+        "gold": 14,
+        "retrieved": [
+          14,
+          13,
+          11,
+          23,
+          19
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-130 specify?",
+        "gold": 15,
+        "retrieved": [
+          6,
+          21,
+          4,
+          14,
+          15
+        ],
+        "abstain": false
+      },
+      {
+        "question": "Which day can I collect a new badge?",
+        "gold": 16,
+        "retrieved": [
+          23,
+          16,
+          14,
+          13,
+          24
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-013 specify?",
+        "gold": 17,
+        "retrieved": [
+          6,
+          21,
+          4,
+          11,
+          14
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What is the maximum load for a big locker?",
+        "gold": 18,
+        "retrieved": [
+          18,
+          17,
+          13,
+          11,
+          4
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-401 specify?",
+        "gold": 19,
+        "retrieved": [
+          6,
+          19,
+          14,
+          21,
+          15
+        ],
+        "abstain": false
+      },
+      {
+        "question": "Which color pouch holds road charge slips?",
+        "gold": 20,
+        "retrieved": [
+          11,
+          20,
+          12,
+          19,
+          14
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-104 specify?",
+        "gold": 21,
+        "retrieved": [
+          6,
+          21,
+          14,
+          4,
+          11
+        ],
+        "abstain": false
+      },
+      {
+        "question": "Where do packages with repeated codes wait?",
+        "gold": 22,
+        "retrieved": [
+          2,
+          1,
+          22,
+          6,
+          21
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-014 specify?",
+        "gold": 23,
+        "retrieved": [
+          6,
+          21,
+          4,
+          24,
+          23
+        ],
+        "abstain": false
+      },
+      {
+        "question": "When does the south run leave?",
+        "gold": 24,
+        "retrieved": [
+          24,
+          23,
+          11,
+          14,
+          12
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What is the locker weight limit?",
+        "gold": null,
+        "retrieved": [
+          18,
+          17,
+          13,
+          11,
+          12
+        ],
+        "abstain": false
+      },
+      {
+        "question": "How long do I have for a refund?",
+        "gold": null,
+        "retrieved": [
+          9,
+          13,
+          10,
+          14,
+          23
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What must a visitor show?",
+        "gold": null,
+        "retrieved": [
+          8,
+          11,
+          14,
+          12,
+          13
+        ],
+        "abstain": false
+      },
+      {
+        "question": "Who is the depot director?",
+        "gold": null,
+        "retrieved": [
+          11,
+          14,
+          8,
+          12,
+          20
+        ],
+        "abstain": false
+      },
+      {
+        "question": "How much is overnight insurance?",
+        "gold": null,
+        "retrieved": [
+          13,
+          14,
+          11,
+          20,
+          19
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does NX-999 require?",
+        "gold": null,
+        "retrieved": [
+          21,
+          4,
+          6,
+          15,
+          22
+        ],
+        "abstain": false
+      }
+    ]
+  },
+  "hybrid": {
+    "summary": {
+      "hits_at_5": 22,
+      "correct_top_page": 16,
+      "correct_abstentions": 0,
+      "false_abstentions": 0,
+      "p95_ms": 339.34
+    },
+    "rows": [
+      {
+        "question": "What does rule NX-710 specify?",
+        "gold": 1,
+        "retrieved": [
+          1,
+          6,
+          21,
+          4,
+          22
+        ],
+        "abstain": false
+      },
+      {
+        "question": "When does storage expire at the western warehouse?",
+        "gold": 2,
+        "retrieved": [
+          24,
+          2,
+          23,
+          1,
+          22
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-170 specify?",
+        "gold": 3,
+        "retrieved": [
+          3,
+          6,
+          21,
+          4,
+          14
+        ],
+        "abstain": false
+      },
+      {
+        "question": "How many pictures do I need if the seal breaks?",
+        "gold": 4,
+        "retrieved": [
+          4,
+          18,
+          1,
+          2,
+          17
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-017 specify?",
+        "gold": 5,
+        "retrieved": [
+          5,
+          6,
+          21,
+          4,
+          11
+        ],
+        "abstain": false
+      },
+      {
+        "question": "Who authorizes a detour once a truck leaves?",
+        "gold": 6,
+        "retrieved": [
+          19,
+          11,
+          20,
+          12,
+          4
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-201 specify?",
+        "gold": 7,
+        "retrieved": [
+          7,
+          6,
+          21,
+          4,
+          14
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does a visitor need for entry at West?",
+        "gold": 8,
+        "retrieved": [
+          21,
+          2,
+          8,
+          22,
+          1
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-102 specify?",
+        "gold": 9,
+        "retrieved": [
+          9,
+          6,
+          21,
+          4,
+          22
+        ],
+        "abstain": false
+      },
+      {
+        "question": "When is the deadline to reclaim an express fee?",
+        "gold": 10,
+        "retrieved": [
+          9,
+          10,
+          15,
+          11,
+          5
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-012 specify?",
+        "gold": 11,
+        "retrieved": [
+          11,
+          6,
+          21,
+          4,
+          24
+        ],
+        "abstain": false
+      },
+      {
+        "question": "Where does ripped packaging get checked?",
+        "gold": 12,
+        "retrieved": [
+          12,
+          11,
+          20,
+          2,
+          4
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-310 specify?",
+        "gold": 13,
+        "retrieved": [
+          13,
+          6,
+          21,
+          4,
+          14
+        ],
+        "abstain": false
+      },
+      {
+        "question": "How much is collection on a public holiday?",
+        "gold": 14,
+        "retrieved": [
+          14,
+          16,
+          9,
+          13,
+          11
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-130 specify?",
+        "gold": 15,
+        "retrieved": [
+          15,
+          6,
+          21,
+          4,
+          14
+        ],
+        "abstain": false
+      },
+      {
+        "question": "Which day can I collect a new badge?",
+        "gold": 16,
+        "retrieved": [
+          20,
+          19,
+          11,
+          8,
+          22
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-013 specify?",
+        "gold": 17,
+        "retrieved": [
+          17,
+          6,
+          21,
+          4,
+          11
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What is the maximum load for a big locker?",
+        "gold": 18,
+        "retrieved": [
+          18,
+          17,
+          9,
+          2,
+          1
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-401 specify?",
+        "gold": 19,
+        "retrieved": [
+          19,
+          6,
+          14,
+          21,
+          15
+        ],
+        "abstain": false
+      },
+      {
+        "question": "Which color pouch holds road charge slips?",
+        "gold": 20,
+        "retrieved": [
+          11,
+          20,
+          12,
+          19,
+          14
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-104 specify?",
+        "gold": 21,
+        "retrieved": [
+          21,
+          6,
+          14,
+          4,
+          11
+        ],
+        "abstain": false
+      },
+      {
+        "question": "Where do packages with repeated codes wait?",
+        "gold": 22,
+        "retrieved": [
+          2,
+          1,
+          22,
+          6,
+          21
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does rule NX-014 specify?",
+        "gold": 23,
+        "retrieved": [
+          23,
+          6,
+          21,
+          4,
+          24
+        ],
+        "abstain": false
+      },
+      {
+        "question": "When does the south run leave?",
+        "gold": 24,
+        "retrieved": [
+          2,
+          1,
+          18,
+          24,
+          9
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What is the locker weight limit?",
+        "gold": null,
+        "retrieved": [
+          18,
+          17,
+          9,
+          2,
+          1
+        ],
+        "abstain": false
+      },
+      {
+        "question": "How long do I have for a refund?",
+        "gold": null,
+        "retrieved": [
+          9,
+          1,
+          2,
+          11,
+          15
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What must a visitor show?",
+        "gold": null,
+        "retrieved": [
+          8,
+          7,
+          15,
+          11,
+          12
+        ],
+        "abstain": false
+      },
+      {
+        "question": "Who is the depot director?",
+        "gold": null,
+        "retrieved": [
+          9,
+          2,
+          1,
+          8,
+          7
+        ],
+        "abstain": false
+      },
+      {
+        "question": "How much is overnight insurance?",
+        "gold": null,
+        "retrieved": [
+          9,
+          13,
+          14,
+          11,
+          20
+        ],
+        "abstain": false
+      },
+      {
+        "question": "What does NX-999 require?",
+        "gold": null,
+        "retrieved": [
+          6,
+          21,
+          4,
+          15,
+          22
+        ],
+        "abstain": false
+      }
+    ]
+  }
+}

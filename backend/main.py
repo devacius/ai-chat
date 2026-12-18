@@ -9,7 +9,10 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 model = SentenceTransformer('all-MiniLM-L6-v2')
 import fitz
-import faiss
+if __package__:
+    from .retrieval import build_faiss_index, search
+else:
+    from retrieval import build_faiss_index, search
 
 app = FastAPI()
 
@@ -82,7 +85,6 @@ class QueryRequest(BaseModel):
 
 @app.post("/extract-query",response_model=ChatResponse)
 async def extract_query(request: QueryRequest):
-    print(f"Received Query: {request.query}")
     content = await query_llm(request.query)
     return {"response": content}
 
@@ -101,12 +103,8 @@ async def chat_with_llm(request: ChatRequest):
     query_embedding = model.encode([request.message])[0]
     query_vector = np.array([query_embedding], dtype='float32')
 
-    # Search for similar chunks
-    k = 5  # Number of top results to retrieve
-    distances, indices = faiss_index.search(query_vector, k)
-
-    # Gather the most relevant chunks
-    retrieved_chunks = [chunks[i] for i in indices[0] if i < len(chunks)]
+    matches = search(faiss_index, query_vector)
+    retrieved_chunks = [chunks[i] for i, _ in matches]
     context = "\n".join(retrieved_chunks)
 
     # Ask LLM with context + question
@@ -121,12 +119,6 @@ Question: {request.message}
     response_text = await query_llm(prompt)
     return {"response": response_text}
         
-
-def build_faiss_index(embeddings: List[List[float]]) -> faiss.IndexFlatL2:
-    dim = len(embeddings[0])
-    index = faiss.IndexFlatL2(dim)
-    index.add(np.array(embeddings).astype('float32'))
-    return index
 
 session_store = {}
 @app.post("/upload-pdf")
