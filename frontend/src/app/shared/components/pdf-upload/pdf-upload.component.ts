@@ -1,3 +1,4 @@
+import { documentHeaders } from '../../../user-service.service';
 import { Component, EventEmitter, Output } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
@@ -33,7 +34,7 @@ export class PdfUploadComponent {
     this.status = 'Reading ' + file.name + '…';
     const data = new FormData();
     data.append('file', file);
-    this.http.post<{file_id: string}>(environment.apiBaseUrl + '/upload-pdf', data).subscribe({
+    this.http.post<{file_id: string}>(environment.apiBaseUrl + '/upload-pdf', data, {headers: documentHeaders()}).subscribe({
       next: result => {
         this.uploading = false;
         this.status = file.name;

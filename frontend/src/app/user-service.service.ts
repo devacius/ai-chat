@@ -8,6 +8,17 @@ export interface DocumentAnswer {
   insufficient_evidence: boolean;
 }
 
+export function documentHeaders() {
+  const key = 'pdf-session';
+  let token = sessionStorage.getItem(key);
+  if (!token) {
+    const bytes = crypto.getRandomValues(new Uint8Array(32));
+    token = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+    sessionStorage.setItem(key, token);
+  }
+  return { 'X-Document-Session': token };
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -31,7 +42,7 @@ export class UserService {
       message: message
     };
 
-    return this.http.post<DocumentAnswer>(this.chatApiUrl, body);
+    return this.http.post<DocumentAnswer>(this.chatApiUrl, body, {headers: documentHeaders()});
   }
   // Method for making POST request with query parameters
   postWithQueryParams(queryParams: any, bodyData: any): Observable<any> {

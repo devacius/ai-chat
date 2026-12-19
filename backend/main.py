@@ -2,10 +2,11 @@ import json
 import os
 import re
 from functools import lru_cache
-from uuid import uuid4
+from secrets import token_hex
+from starlette.concurrency import run_in_threadpool
 from typing import Union
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, Request, Response, UploadFile
 from pydantic import BaseModel
 from dotenv import load_dotenv
 import httpx
@@ -13,8 +14,10 @@ import numpy as np
 import fitz
 
 if __package__:
+    from . import documents
     from .retrieval import build_faiss_index, search
 else:
+    import documents
     from retrieval import build_faiss_index, search
 
 app = FastAPI()
@@ -98,7 +101,14 @@ class DocumentAnswer(ChatResponse):
     insufficient_evidence: bool
 
 
-session_store = {}
+def session_token(http: Request):
+    token = http.headers.get("X-Document-Session", http.cookies.get("pdf_session", ""))
+    if token and not re.fullmatch(r"[0-9a-f]{64}", token):
+        raise HTTPException(400, "Invalid document session.")
+    return token
+
+
+
 MAX_BYTES = 10 * 1024 * 1024
 IDENTIFIER = re.compile(r"\b[a-z]+-\d+\b", re.IGNORECASE)
 INSTRUCTIONS = """Select evidence for the question using only the supplied PDF passages.
@@ -148,18 +158,19 @@ def verified_answer(raw, passages):
 
 
 @app.post("/chat", response_model=DocumentAnswer)
-async def chat_with_llm(request: ChatRequest):
-    document = session_store.get(request.file_id)
+async def chat_with_llm(request: ChatRequest, http: Request):
+    token = session_token(http)
+    document = await run_in_threadpool(documents.load, token, request.file_id) if token else None
     if document is None:
         raise HTTPException(404, "File not found. Upload it first.")
     question = request.message.strip()
     if not question:
         raise HTTPException(422, "Enter a question.")
 
-    chunks = document["chunks"]
+    chunks, vectors = document
     codes = set(IDENTIFIER.findall(question.casefold()))
     vector = np.asarray(get_model().encode([question]), dtype=np.float32)
-    matches = search(document["faiss"], vector, len(chunks) if codes else 5)
+    matches = search(build_faiss_index(vectors), vector, len(chunks) if codes else 5)
     passages = {}
     found = set()
     for i, _ in matches:
@@ -206,7 +217,12 @@ def extract_chunks(contents):
 
 
 @app.post("/upload-pdf")
-def upload_pdf(file: UploadFile = File(...)):
+def upload_pdf(http: Request, response: Response, file: UploadFile = File(...)):
+    token = session_token(http)
+    if not token:
+        token = token_hex(32)
+        response.set_cookie("pdf_session", token, httponly=True, samesite="lax",
+                            secure=http.url.scheme == "https")
     contents = file.file.read(MAX_BYTES + 1)
     if len(contents) > MAX_BYTES:
         raise HTTPException(413, "Choose a PDF up to 10 MB.")
@@ -214,8 +230,7 @@ def upload_pdf(file: UploadFile = File(...)):
         raise HTTPException(422, "Choose a valid PDF.")
     chunks = extract_chunks(contents)
     vectors = get_model().encode([text for _, text in chunks])
-    file_id = uuid4().hex
-    session_store[file_id] = {"chunks": chunks, "faiss": build_faiss_index(vectors)}
+    file_id = documents.save(token, chunks, vectors)
     return {"message": "File processed", "file_id": file_id}
 
 
