@@ -1,3 +1,6 @@
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -20,7 +23,8 @@ class EvidenceTests(unittest.TestCase):
     def setUp(self):
         self.client = TestClient(main.app)
         self.addCleanup(self.client.close)
-        self.enterContext(patch.dict(main.session_store, clear=True))
+        self.db = Path(self.enterContext(TemporaryDirectory())) / "test.sqlite3"
+        self.enterContext(patch.dict(os.environ, AI_CHAT_DB=str(self.db)))
         model = self.enterContext(patch.object(main, "get_model")).return_value
         model.encode.side_effect = lambda texts: np.ones((len(texts), 4), dtype=np.float32)
         self.llm = self.enterContext(patch.object(main, "query_llm"))
@@ -57,5 +61,36 @@ class EvidenceTests(unittest.TestCase):
         for data in [b"bad", b"%PDF-bad", make_pdf("")]:
             self.assertEqual(self.upload(data).status_code, 422)
         self.assertEqual(self.ask("unknown", "Who?").status_code, 404)
-        self.assertFalse(main.session_store)
+        self.assertFalse(self.db.exists())
         self.llm.assert_not_awaited()
+
+    def test_session_survives_reopen_and_excludes_other_clients(self):
+        file_id = self.upload(make_pdf("East depot.")).json()["file_id"]
+        payload = {"file_id": file_id, "message": "Which depot?"}
+        with TestClient(main.app) as other:
+            self.assertEqual(other.post("/chat", json=payload).status_code, 404)
+            other.post("/upload-pdf", files={"file": ("sample.pdf", make_pdf("West depot."))})
+            denied = other.post("/chat", json=payload)
+            self.assertEqual(denied.status_code, 404)
+            self.assertEqual(denied.json(), self.ask("unknown", "Which depot?").json())
+        self.llm.assert_not_awaited()
+        self.llm.return_value = '[{"chunk_id":0,"quote":"East depot."}]'
+        with TestClient(main.app, cookies=self.client.cookies) as reopened:
+            self.assertEqual(reopened.post("/chat", json=payload).json()["response"], "East depot.")
+
+    def test_browser_session_expiration_and_cleanup(self):
+        from contextlib import closing
+        import sqlite3
+
+        self.client.headers["X-Document-Session"] = "a" * 64
+        with patch.object(main.documents.time, "time", return_value=1000):
+            file_id = self.upload(make_pdf("East depot.")).json()["file_id"]
+        self.client.headers["X-Document-Session"] = "b" * 64
+        with patch.object(main.documents.time, "time", return_value=1001):
+            self.assertEqual(self.ask(file_id, "Which depot?").status_code, 404)
+        self.client.headers["X-Document-Session"] = "a" * 64
+        self.assertEqual(self.ask(file_id, "Which depot?").status_code, 404)
+        self.llm.assert_not_awaited()
+        self.upload(make_pdf("West depot."))
+        with closing(sqlite3.connect(self.db)) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM documents").fetchone()[0], 1)

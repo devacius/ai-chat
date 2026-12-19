@@ -1,0 +1,290 @@
+{
+  "model": "qwen.gguf",
+  "summary": {
+    "correct_span_and_page": 9,
+    "answerable": 24,
+    "citations_on_gold_page": 11,
+    "citations": 20,
+    "correct_abstentions": 3,
+    "ambiguous_or_absent": 6,
+    "false_abstentions": 11
+  },
+  "rows": [
+    {
+      "question": "What does rule NX-710 specify?",
+      "expected": 1,
+      "pages": [],
+      "correct_span_and_page": false,
+      "abstained": true,
+      "response": "I couldn't verify an answer in this PDF. Try a more specific question."
+    },
+    {
+      "question": "When does storage expire at the western warehouse?",
+      "expected": 2,
+      "pages": [],
+      "correct_span_and_page": false,
+      "abstained": true,
+      "response": "I couldn't verify an answer in this PDF. Try a more specific question."
+    },
+    {
+      "question": "What does rule NX-170 specify?",
+      "expected": 3,
+      "pages": [
+        3
+      ],
+      "correct_span_and_page": true,
+      "abstained": false,
+      "response": "A missing manifest requires a signed statement from the driver."
+    },
+    {
+      "question": "How many pictures do I need if the seal breaks?",
+      "expected": 4,
+      "pages": [],
+      "correct_span_and_page": false,
+      "abstained": true,
+      "response": "I couldn't verify an answer in this PDF. Try a more specific question."
+    },
+    {
+      "question": "What does rule NX-017 specify?",
+      "expected": 5,
+      "pages": [],
+      "correct_span_and_page": false,
+      "abstained": true,
+      "response": "I couldn't verify an answer in this PDF. Try a more specific question."
+    },
+    {
+      "question": "Who authorizes a detour once a truck leaves?",
+      "expected": 6,
+      "pages": [
+        19
+      ],
+      "correct_span_and_page": false,
+      "abstained": false,
+      "response": "NX-401: Drivers collect fuel receipts in a green envelope."
+    },
+    {
+      "question": "What does rule NX-201 specify?",
+      "expected": 7,
+      "pages": [
+        7
+      ],
+      "correct_span_and_page": true,
+      "abstained": false,
+      "response": "NX-201: East depot visitors must show a passport."
+    },
+    {
+      "question": "What does a visitor need for entry at West?",
+      "expected": 8,
+      "pages": [
+        8
+      ],
+      "correct_span_and_page": true,
+      "abstained": false,
+      "response": "NX-210: West depot visitors must show a staff invitation."
+    },
+    {
+      "question": "What does rule NX-102 specify?",
+      "expected": 9,
+      "pages": [
+        9
+      ],
+      "correct_span_and_page": true,
+      "abstained": false,
+      "response": "NX-102: The standard refund window is fourteen days after delivery."
+    },
+    {
+      "question": "When is the deadline to reclaim an express fee?",
+      "expected": 10,
+      "pages": [],
+      "correct_span_and_page": false,
+      "abstained": true,
+      "response": "I couldn't verify an answer in this PDF. Try a more specific question."
+    },
+    {
+      "question": "What does rule NX-012 specify?",
+      "expected": 11,
+      "pages": [],
+      "correct_span_and_page": false,
+      "abstained": true,
+      "response": "I couldn't verify an answer in this PDF. Try a more specific question."
+    },
+    {
+      "question": "Where does ripped packaging get checked?",
+      "expected": 12,
+      "pages": [
+        12,
+        20,
+        4
+      ],
+      "correct_span_and_page": false,
+      "abstained": false,
+      "response": "NX-021: A torn carton goes to inspection bay Lima.\n\nNX-410: Drivers collect toll receipts in a blue envelope.\n\nNX-107: A damaged seal requires two photographs before unloading."
+    },
+    {
+      "question": "What does rule NX-310 specify?",
+      "expected": 13,
+      "pages": [],
+      "correct_span_and_page": false,
+      "abstained": true,
+      "response": "I couldn't verify an answer in this PDF. Try a more specific question."
+    },
+    {
+      "question": "How much is collection on a public holiday?",
+      "expected": 14,
+      "pages": [
+        14,
+        13,
+        19
+      ],
+      "correct_span_and_page": false,
+      "abstained": false,
+      "response": "NX-301: Holiday pickups cost eleven credits.\n\nNX-310: Weekend pickups cost eight credits.\n\nNX-401: Drivers collect fuel receipts in a green envelope."
+    },
+    {
+      "question": "What does rule NX-130 specify?",
+      "expected": 15,
+      "pages": [
+        15
+      ],
+      "correct_span_and_page": true,
+      "abstained": false,
+      "response": "NX-130: A lost access card must be reported to security within one hour."
+    },
+    {
+      "question": "Which day can I collect a new badge?",
+      "expected": 16,
+      "pages": [
+        16
+      ],
+      "correct_span_and_page": true,
+      "abstained": false,
+      "response": "NX-103: Replacement access cards are issued by reception on Mondays."
+    },
+    {
+      "question": "What does rule NX-013 specify?",
+      "expected": 17,
+      "pages": [
+        17
+      ],
+      "correct_span_and_page": true,
+      "abstained": false,
+      "response": "NX-013: The small locker has a weight limit of five kilograms."
+    },
+    {
+      "question": "What is the maximum load for a big locker?",
+      "expected": 18,
+      "pages": [],
+      "correct_span_and_page": false,
+      "abstained": true,
+      "response": "I couldn't verify an answer in this PDF. Try a more specific question."
+    },
+    {
+      "question": "What does rule NX-401 specify?",
+      "expected": 19,
+      "pages": [
+        19
+      ],
+      "correct_span_and_page": true,
+      "abstained": false,
+      "response": "Drivers collect fuel receipts in a green envelope."
+    },
+    {
+      "question": "Which color pouch holds road charge slips?",
+      "expected": 20,
+      "pages": [
+        20
+      ],
+      "correct_span_and_page": true,
+      "abstained": false,
+      "response": "NX-410: Drivers collect toll receipts in a blue envelope."
+    },
+    {
+      "question": "What does rule NX-104 specify?",
+      "expected": 21,
+      "pages": [],
+      "correct_span_and_page": false,
+      "abstained": true,
+      "response": "I couldn't verify an answer in this PDF. Try a more specific question."
+    },
+    {
+      "question": "Where do packages with repeated codes wait?",
+      "expected": 22,
+      "pages": [
+        21
+      ],
+      "correct_span_and_page": false,
+      "abstained": false,
+      "response": "NX-104: A failed barcode scan triggers manual entry at station Echo."
+    },
+    {
+      "question": "What does rule NX-014 specify?",
+      "expected": 23,
+      "pages": [],
+      "correct_span_and_page": false,
+      "abstained": true,
+      "response": "I couldn't verify an answer in this PDF. Try a more specific question."
+    },
+    {
+      "question": "When does the south run leave?",
+      "expected": 24,
+      "pages": [],
+      "correct_span_and_page": false,
+      "abstained": true,
+      "response": "I couldn't verify an answer in this PDF. Try a more specific question."
+    },
+    {
+      "question": "What is the locker weight limit?",
+      "expected": null,
+      "pages": [
+        18
+      ],
+      "correct_span_and_page": false,
+      "abstained": false,
+      "response": "The large locker has a weight limit of twenty kilograms."
+    },
+    {
+      "question": "How long do I have for a refund?",
+      "expected": null,
+      "pages": [
+        9
+      ],
+      "correct_span_and_page": false,
+      "abstained": false,
+      "response": "NX-102: The standard refund window is fourteen days after delivery."
+    },
+    {
+      "question": "What must a visitor show?",
+      "expected": null,
+      "pages": [],
+      "correct_span_and_page": false,
+      "abstained": true,
+      "response": "I couldn't verify an answer in this PDF. Try a more specific question."
+    },
+    {
+      "question": "Who is the depot director?",
+      "expected": null,
+      "pages": [
+        14
+      ],
+      "correct_span_and_page": false,
+      "abstained": false,
+      "response": "NX-301: Holiday pickups cost eleven credits."
+    },
+    {
+      "question": "How much is overnight insurance?",
+      "expected": null,
+      "pages": [],
+      "correct_span_and_page": false,
+      "abstained": true,
+      "response": "I couldn't verify an answer in this PDF. Try a more specific question."
+    },
+    {
+      "question": "What does NX-999 require?",
+      "expected": null,
+      "pages": [],
+      "correct_span_and_page": false,
+      "abstained": true,
+      "response": "I couldn't verify an answer in this PDF. Try a more specific question."
+    }
+  ]
+}
